@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using MadLibz;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -26,24 +27,50 @@ var store = JsonSerializer.Deserialize<TemplateStore>(
             ?? new TemplateStore(new());
 var templates = store.Templates;
 
+// SQLite store for saved "funny libs" — file lives next to the app.
+var libs = new LibStore(Path.Combine(app.Environment.ContentRootPath, "madlibz.db"));
+libs.EnsureCreated();
+
 // GET /api/random?minlength=&maxlength=
 // Returns one random template whose number of blanks is within [minlength, maxlength].
 app.MapGet("/api/random", (int? minlength, int? maxlength) =>
-    {
-        var min = minlength ?? 0;
-        var max = maxlength ?? 100;
-        if (max < min) (min, max) = (max, min); // tolerate swapped range, like the original
+{
+    var min = minlength ?? 0;
+    var max = maxlength ?? 100;
+    if (max < min) (min, max) = (max, min); // tolerate swapped range, like the original
 
-        var matches = templates
-            .Where(t => t.Blanks.Count >= min && t.Blanks.Count <= max)
-            .ToList();
+    var matches = templates
+        .Where(t => t.Blanks.Count >= min && t.Blanks.Count <= max)
+        .ToList();
 
-        if (matches.Count == 0)
-            return Results.Json(new { error = "Invalid length range - No templates exist" });
+    if (matches.Count == 0)
+        return Results.Json(new { error = "Invalid length range - No templates exist" });
 
-        return Results.Json(matches[Random.Shared.Next(matches.Count)]);
-    })
-    .WithName("GetRandomTemplate");
+    return Results.Json(matches[Random.Shared.Next(matches.Count)]);
+})
+.WithName("GetRandomTemplate");
+
+// --- Saved libs ---------------------------------------------------------
+
+// GET /api/libs  -> all saved libs, newest first
+app.MapGet("/api/libs", () => Results.Json(libs.List()))
+   .WithName("ListLibs");
+
+// POST /api/libs { title, story }  -> save one
+app.MapPost("/api/libs", (SaveLibRequest req) =>
+{
+    if (string.IsNullOrWhiteSpace(req.Title) || string.IsNullOrWhiteSpace(req.Story))
+        return Results.BadRequest(new { error = "title and story are required" });
+
+    var saved = libs.Save(req.Title.Trim(), req.Story.Trim());
+    return Results.Created($"/api/libs/{saved.Id}", saved);
+})
+.WithName("SaveLib");
+
+// DELETE /api/libs/{id}
+app.MapDelete("/api/libs/{id:long}", (long id) =>
+    libs.Delete(id) ? Results.NoContent() : Results.NotFound())
+   .WithName("DeleteLib");
 
 app.Run();
 

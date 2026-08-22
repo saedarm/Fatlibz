@@ -10,6 +10,7 @@
     <!-- Only dependency: turns the API into a self-documenting /swagger page,
          replacing the old hand-maintained api.html. -->
     <PackageReference Include="Swashbuckle.AspNetCore" Version="10.2.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0-preview.7.26381.103" />
   </ItemGroup>
 
   <ItemGroup>

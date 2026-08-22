@@ -50,13 +50,28 @@
     }
     .story b { color: var(--accent); font-weight: 600; }
     .muted { color: var(--muted); }
+    nav { font-size: 0.9rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .lib { position: relative; }
+    .lib-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .lib-date { font-size: 0.75rem; color: var(--muted); }
+    .del {
+      border: 0; background: none; color: var(--muted); cursor: pointer;
+      font-size: 1rem; line-height: 1; padding: 2px 6px; border-radius: 6px;
+    }
+    .del:hover { color: #dc2626; background: #fef2f2; }
   </style>
 </head>
 <body>
   <main>
     <header>
       <h1>MadLibz</h1>
-      <a href="/swagger" target="_blank" rel="noopener">View the API &rarr;</a>
+      <nav>
+        <a href="#" id="nav-play">Play</a> &middot;
+        <a href="#" id="nav-saved">Saved</a> &middot;
+        <a href="/swagger" target="_blank" rel="noopener">API</a>
+      </nav>
     </header>
     <div id="app"><p class="muted">Loading a story&hellip;</p></div>
   </main>

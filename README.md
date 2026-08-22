@@ -11,9 +11,18 @@ dotnet run
 
 Then open the printed URL (e.g. `http://localhost:5000`).
 
-- `/` — the game
+- `/` — the game (Play / Saved / API in the header)
 - `/api/random?minlength=&maxlength=` — random template, optionally filtered by blank count
 - `/swagger` — interactive API docs (auto-generated; replaces the old hand-written page)
+
+### Saved libs
+
+Completed libs are saved to a local SQLite file (`madlibz.db`, created on first run,
+git-ignored). Data layer is raw `Microsoft.Data.Sqlite` — one table, no ORM.
+
+- `GET    /api/libs` — all saved libs, newest first
+- `POST   /api/libs` — save one; body `{ "title": "...", "story": "..." }`
+- `DELETE /api/libs/{id}` — delete one
 
 ## Notes
 

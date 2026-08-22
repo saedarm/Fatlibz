@@ -8,3 +8,8 @@ obj/
 
 # Local env overrides (keep the checked-in launchSettings, ignore user ones)
 appsettings.*.local.json
+
+# SQLite database (created at runtime, not committed)
+*.db
+*.db-shm
+*.db-wal
