@@ -1,0 +1,10 @@
+# .NET build output
+bin/
+obj/
+
+# Rider / JetBrains
+.idea/
+*.user
+
+# Local env overrides (keep the checked-in launchSettings, ignore user ones)
+appsettings.*.local.json

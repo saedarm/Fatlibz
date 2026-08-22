@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MadLibz</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #4f46e5;
+      --accent-press: #4338ca;
+      --bg: #fafafa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 40px 20px 80px; }
+    header { text-align: center; margin-bottom: 32px; }
+    h1 { margin: 0 0 4px; font-size: 2rem; letter-spacing: -0.02em; }
+    header a { color: var(--muted); font-size: 0.9rem; }
+    .field { margin: 10px 0; }
+    .field label {
+      display: block; font-size: 0.8rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%; padding: 10px 12px; font-size: 1rem;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    }
+    .field input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .row { display: flex; gap: 12px; margin-top: 24px; }
+    button {
+      flex: 1; padding: 12px 16px; font-size: 1rem; font-weight: 600;
+      border: 0; border-radius: 8px; cursor: pointer; transition: background .15s;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .primary:hover { background: var(--accent-press); }
+    .ghost { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .ghost:hover { background: #f3f4f6; }
+    .story {
+      white-space: pre-wrap; background: #fff; border: 1px solid var(--line);
+      border-left: 4px solid var(--accent); border-radius: 8px;
+      padding: 20px 24px; font-size: 1.1rem; line-height: 1.8;
+    }
+    .story b { color: var(--accent); font-weight: 600; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>MadLibz</h1>
+      <a href="/swagger" target="_blank" rel="noopener">View the API &rarr;</a>
+    </header>
+    <div id="app"><p class="muted">Loading a story&hellip;</p></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
